@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #07080b;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(212, 175, 55, 0.14), transparent 70%),
+      radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.05), transparent 40%),
+      radial-gradient(circle at 15% 80%, rgba(178, 139, 34, 0.05), transparent 45%);
+    min-height: 100vh;
+  }
+
+  h1, h2, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@layer components {
+  .gala-card {
+    @apply rounded-2xl border border-gold-500/15 bg-obsidian-900/80 backdrop-blur-md shadow-card transition-all duration-300;
+  }
+
+  .gala-card-hover {
+    @apply gala-card hover:border-gold-400/45 hover:-translate-y-1 hover:shadow-gold;
+  }
+
+  .gold-gradient-text {
+    @apply bg-gradient-to-r from-gold-100 via-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  .gold-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 px-5 py-2.5 text-sm font-semibold text-obsidian-950 shadow-lg shadow-gold-500/20 transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .gold-outline-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gold-500/35 bg-obsidian-850/70 px-5 py-2.5 text-sm font-medium text-gold-200 transition-all duration-200 hover:border-gold-400 hover:bg-gold-500/10 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .gala-input {
+    @apply w-full rounded-xl border border-slate-700/80 bg-obsidian-950/90 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0f15;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3040;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b28b22;
+}
